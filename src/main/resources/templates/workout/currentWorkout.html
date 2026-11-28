@@ -12,9 +12,10 @@
     <h2 th:text="*{workoutName}">Workout Name</h2>
     <div th:each="exerciseCard : *{exerciseCards}">
         <h4 th:text="${exerciseCard.name}">Exercise Name</h4>
-        <div th:each="splitCard : ${exerciseCard.splitCards}">
+        <input tyep="hidden" th:field="${exerciseCard.name}" />
+        <div th:each="splitCard, stat : ${exerciseCard.splitCards}">
             <label th:for="${splitCard.id}" th:text="|Set: ${splitCard.weight}x${splitCard.reps}|">Set: x</label>
-            <input type="number" th:name="${splitCard.id}" />
+            <input type="number" th:field="${splitCard.id}" />
         </div>
     </div>
     <button type="submit">Submit</button>

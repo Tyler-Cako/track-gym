@@ -3,8 +3,8 @@
 <head>
 <body>
   <div th:fragment="content">
-      <h1>Good [[${timeBasedGreeting}]] [[${user?.name}]]</h1>
-      <h3>Today's workout: [[${workoutName}]] </h3>
+      <h1>Good [[${timeBasedGreeting}]]</h1>
+      <h3>Today's workout: [[${workout.workoutName}]] </h3>
 
-      <a th:href="/workout?'${workoutId}'">Start Workout</a>
+      <a href="/workout">Start Workout</a>
   </div>
