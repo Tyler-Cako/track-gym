@@ -1,15 +1,12 @@
-package com.tylercako.track531.service
+package com.tylercako.track531.user.workout
 
-import com.tylercako.track531.model.view.ExerciseCard
-import com.tylercako.track531.model.view.SplitCard
-import com.tylercako.track531.model.view.WorkoutPage
 import org.springframework.stereotype.Service
 import org.springframework.web.context.annotation.SessionScope
 
 @Service
 @SessionScope
-data class WorkoutService(val workoutPage: WorkoutPage) {
-    fun setUserWorkout(): WorkoutPage {
+data class WorkoutService(var workoutPage: WorkoutPage) {
+    fun getUserWorkout(): WorkoutPage {
         workoutPage = WorkoutPage(
             workoutId = "1",
             workoutName = "Squat Day",
@@ -32,5 +29,7 @@ data class WorkoutService(val workoutPage: WorkoutPage) {
                 ),
             ),
         )
+
+        return workoutPage;
     }
 }

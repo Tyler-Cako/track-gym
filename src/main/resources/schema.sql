@@ -103,86 +103,86 @@ CREATE TABLE IF NOT EXISTS ExerciseTimed
 /* We have some different types of exercises, 531, repped, and time based exercises. We also have different types of workouts
     We have a base table of Workouts and Exercise, and then specific tables based on these different types of exercises and workouts.
 */
---
--- CREATE TABLE IF NOT EXISTS Splits531
--- (
---     id          INT PRIMARY KEY AUTO_INCREMENT,
---     name        VARCHAR(15),
---
---     multiplier1 FLOAT,
---     reps1       TINYINT,
---
---     multiplier2 FLOAT,
---     reps2       TINYINT,
---
---     multiplier3 FLOAT,
---     reps3       TINYINT
--- );
---
--- CREATE TABLE IF NOT EXISTS Exercises531
--- (
---     exercise_id               INT PRIMARY KEY,
---     one_rep_max               FLOAT,
---
---     warmup_split_id INT,
---
---     split1_id                 INT,
---     split1_is_completed       BOOLEAN,
---     split1_completed_date     TIMESTAMP,
---
---     split2_id                 INT,
---     split2_is_completed       BOOLEAN,
---     split2_completed_date     TIMESTAMP,
---
---     split3_id                 INT,
---     split3_is_completed       BOOLEAN,
---     split3_completed_date     TIMESTAMP,
---
---     deload_split_id           INT     NULL,
---     deload_split_is_completed BOOLEAN NULL,
---
---     FOREIGN KEY (exercise_id) REFERENCES Exercises (id),
---     FOREIGN KEY (warmup_split_id) REFERENCES Splits531,
---     FOREIGN KEY (split1_id) REFERENCES Splits531 (id),
---     FOREIGN KEY (split2_id) REFERENCES Splits531 (id),
---     FOREIGN KEY (split3_id) REFERENCES Splits531 (id),
---     FOREIGN KEY (deload_split_id) REFERENCES Splits531 (id)
--- );
---
--- CREATE TABLE IF NOT EXISTS Workout531
--- (
---     id                       INT PRIMARY KEY AUTO_INCREMENT,
---
---     exercise_531_id          INT,
---     assistance_exercise_1_id INT NULL,
---     assistance_exercise_2_Id INT NULL,
---     assistance_exercise_3_id INT NULL,
---     assistance_exercise_4_id INT NULL,
---
---     FOREIGN KEY (exercise_531_id) REFERENCES Exercises531 (exercise_id),
---     FOREIGN KEY (assistance_exercise_1_id) REFERENCES ExerciseRepped(id),
---     FOREIGN KEY (assistance_exercise_2_id) REFERENCES ExerciseRepped(id),
---     FOREIGN KEY (assistance_exercise_3_id) REFERENCES ExerciseRepped(id),
---     FOREIGN KEY (assistance_exercise_4_id) REFERENCES ExerciseRepped(id),
--- );
---
--- CREATE TABLE IF NOT EXISTS Workout531Beginner
--- (
---     id                    INT PRIMARY KEY AUTO_INCREMENT,
---     workout_name          VARCHAR(256),
---
---     primary_exercise_1_id INT,
---     primary_exercise_2_id INT,
---
---     assistance_exercise_1_id INT NULL,
---     assistance_exercise_2_id INT NULL,
---     assistance_exercise_3_id INT NULL,
---     assistance_exercise_4_id INT NULL,
---
---     FOREIGN KEY (primary_exercise_1_id) REFERENCES Workout531 (id),
---     FOREIGN KEY (primary_exercise_2_id) REFERENCES Workout531 (id),
---     FOREIGN KEY (assistance_exercise_1_id) REFERENCES ExerciseRepped(id),
---     FOREIGN KEY (assistance_exercise_2_id) REFERENCES ExerciseRepped(id),
---     FOREIGN KEY (assistance_exercise_3_id) REFERENCES ExerciseRepped(id),
---     FOREIGN KEY (assistance_exercise_4_id) REFERENCES ExerciseRepped(id),
--- );
+
+CREATE TABLE IF NOT EXISTS Splits531
+(
+    id          INT PRIMARY KEY AUTO_INCREMENT,
+    name        VARCHAR(256),
+
+    multiplier1 FLOAT,
+    reps1       TINYINT,
+
+    multiplier2 FLOAT,
+    reps2       TINYINT,
+
+    multiplier3 FLOAT,
+    reps3       TINYINT
+);
+
+CREATE TABLE IF NOT EXISTS Exercises531
+(
+    exercise_id               INT PRIMARY KEY,
+    one_rep_max               FLOAT,
+
+    warmup_split_id INT,
+
+    split1_id                 INT,
+    split1_is_completed       BOOLEAN,
+    split1_completed_date     TIMESTAMP,
+
+    split2_id                 INT,
+    split2_is_completed       BOOLEAN,
+    split2_completed_date     TIMESTAMP,
+
+    split3_id                 INT,
+    split3_is_completed       BOOLEAN,
+    split3_completed_date     TIMESTAMP,
+
+    deload_split_id           INT     NULL,
+    deload_split_is_completed BOOLEAN NULL,
+
+    FOREIGN KEY (exercise_id) REFERENCES Exercises (id),
+    FOREIGN KEY (warmup_split_id) REFERENCES Splits531,
+    FOREIGN KEY (split1_id) REFERENCES Splits531 (id),
+    FOREIGN KEY (split2_id) REFERENCES Splits531 (id),
+    FOREIGN KEY (split3_id) REFERENCES Splits531 (id),
+    FOREIGN KEY (deload_split_id) REFERENCES Splits531 (id)
+);
+
+CREATE TABLE IF NOT EXISTS Workout531
+(
+    id                       INT PRIMARY KEY AUTO_INCREMENT,
+
+    exercise_531_id          INT,
+    assistance_exercise_1_id INT NULL,
+    assistance_exercise_2_Id INT NULL,
+    assistance_exercise_3_id INT NULL,
+    assistance_exercise_4_id INT NULL,
+
+    FOREIGN KEY (exercise_531_id) REFERENCES Exercises531 (exercise_id),
+    FOREIGN KEY (assistance_exercise_1_id) REFERENCES ExerciseRepped(id),
+    FOREIGN KEY (assistance_exercise_2_id) REFERENCES ExerciseRepped(id),
+    FOREIGN KEY (assistance_exercise_3_id) REFERENCES ExerciseRepped(id),
+    FOREIGN KEY (assistance_exercise_4_id) REFERENCES ExerciseRepped(id)
+);
+
+CREATE TABLE IF NOT EXISTS Workout531Beginner
+(
+    id                    INT PRIMARY KEY AUTO_INCREMENT,
+    workout_name          VARCHAR(256),
+
+    primary_exercise_1_id INT,
+    primary_exercise_2_id INT,
+
+    assistance_exercise_1_id INT NULL,
+    assistance_exercise_2_id INT NULL,
+    assistance_exercise_3_id INT NULL,
+    assistance_exercise_4_id INT NULL,
+
+    FOREIGN KEY (primary_exercise_1_id) REFERENCES Workout531 (id),
+    FOREIGN KEY (primary_exercise_2_id) REFERENCES Workout531 (id),
+    FOREIGN KEY (assistance_exercise_1_id) REFERENCES ExerciseRepped(id),
+    FOREIGN KEY (assistance_exercise_2_id) REFERENCES ExerciseRepped(id),
+    FOREIGN KEY (assistance_exercise_3_id) REFERENCES ExerciseRepped(id),
+    FOREIGN KEY (assistance_exercise_4_id) REFERENCES ExerciseRepped(id)
+);

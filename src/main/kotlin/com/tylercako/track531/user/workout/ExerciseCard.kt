@@ -1,7 +1,7 @@
-package com.tylercako.track531.model.view
+package com.tylercako.track531.user.workout
 
-import com.tylercako.track531.model.db.Exercise
-import com.tylercako.track531.model.db.Split
+import com.tylercako.track531.entity.Exercise
+import com.tylercako.track531.entity.Split
 
 data class ExerciseCard(
     val name: String,

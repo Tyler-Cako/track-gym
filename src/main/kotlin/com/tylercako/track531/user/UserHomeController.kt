@@ -1,20 +1,15 @@
-package com.tylercako.track531.controller.view
+package com.tylercako.track531.user
 
-import com.tylercako.track531.model.db.User
-import com.tylercako.track531.model.view.WorkoutPage
-import com.tylercako.track531.service.TimeService
-import com.tylercako.track531.service.UserService
-import com.tylercako.track531.service.WorkoutService
-import org.springframework.stereotype.Controller
+import com.tylercako.track531.entity.User
+import com.tylercako.track531.user.workout.WorkoutPage
+import com.tylercako.track531.user.workout.WorkoutService
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.ModelAttribute
-import org.springframework.web.bind.annotation.SessionAttribute
-import org.springframework.web.bind.annotation.SessionAttributes
+import org.springframework.web.bind.annotation.RequestMapping
 
-@Controller
-@SessionAttributes("workout")
-class HomeController(
+@RequestMapping("/home")
+public class UserHomeController(
     val timeService: TimeService,
     val userService: UserService,
     val workoutService: WorkoutService
@@ -28,7 +23,7 @@ class HomeController(
     fun getGreeting(): String {
         return "Good ${timeService.getTimeOfDayStr()} ${userService.getUser().name}!"
     }
-    
+
     @ModelAttribute("user")
     fun getUser(): User {
         return userService.getUser();
@@ -36,6 +31,6 @@ class HomeController(
 
     @ModelAttribute("workout")
     fun getWorkout(): WorkoutPage {
-        return workoutService.getWorkout();
+        return workoutService.getUserWorkout();
     }
 }

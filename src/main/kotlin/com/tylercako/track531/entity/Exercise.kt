@@ -1,4 +1,4 @@
-package com.tylercako.track531.model.db
+package com.tylercako.track531.entity
 
 import java.util.Date
 

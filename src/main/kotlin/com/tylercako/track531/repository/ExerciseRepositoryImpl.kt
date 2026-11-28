@@ -1,6 +1,6 @@
 package com.tylercako.track531.repository
 
-import com.tylercako.track531.model.db.Exercise
+import com.tylercako.track531.entity.Exercise
 import org.springframework.jdbc.core.JdbcTemplate
 
 class ExerciseRepositoryImpl(private val jdbcTemplate: JdbcTemplate) : ExerciseRepository {

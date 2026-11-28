@@ -1,11 +1,8 @@
-package com.tylercako.track531.service
+package com.tylercako.track531.user
 
 import com.tylercako.track531.model.TimeOfDay
 import org.springframework.stereotype.Service
-import java.text.DateFormat
-import java.time.Instant
 import java.time.LocalTime
-import java.util.*
 
 @Service
 class TimeService {

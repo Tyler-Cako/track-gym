@@ -1,3 +1,3 @@
-package com.tylercako.track531.model.view
+package com.tylercako.track531.user.workout
 
 data class WorkoutPage(val workoutId: String, val workoutName: String, val exerciseCards: List<ExerciseCard>)

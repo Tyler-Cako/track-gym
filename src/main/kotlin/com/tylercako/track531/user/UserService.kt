@@ -1,6 +1,6 @@
-package com.tylercako.track531.service
+package com.tylercako.track531.user
 
-import com.tylercako.track531.model.db.User
+import com.tylercako.track531.entity.User
 import org.springframework.stereotype.Service
 
 @Service
