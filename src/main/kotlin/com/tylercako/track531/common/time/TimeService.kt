@@ -1,6 +1,6 @@
-package com.tylercako.track531.user
+package com.tylercako.track531.common.time
 
-import com.tylercako.track531.model.TimeOfDay
+import com.tylercako.track531.common.time.TimeOfDay
 import org.springframework.stereotype.Service
 import java.time.LocalTime
 

@@ -1,13 +1,16 @@
-package com.tylercako.track531.user.workout
+package com.tylercako.track531.session.app
 
+import com.tylercako.track531.session.web.ExerciseCard
+import com.tylercako.track531.session.web.SplitCard
+import com.tylercako.track531.session.web.WorkoutSessionView
 import org.springframework.stereotype.Service
 import org.springframework.web.context.annotation.SessionScope
 
 @Service
 @SessionScope
-data class WorkoutService(var workoutPage: WorkoutPage) {
-    fun getUserWorkout(): WorkoutPage {
-        workoutPage = WorkoutPage(
+class WorkoutSessionService() {
+    fun getWorkoutView(email: String): WorkoutSessionView {
+        val workoutSessionView = WorkoutSessionView(
             workoutId = "1",
             workoutName = "Squat Day",
             exerciseCards = listOf(
@@ -30,6 +33,6 @@ data class WorkoutService(var workoutPage: WorkoutPage) {
             ),
         )
 
-        return workoutPage;
+        return workoutSessionView;
     }
 }

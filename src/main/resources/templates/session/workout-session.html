@@ -9,13 +9,13 @@
 </head>
 <body>
 <form method="POST" th:action="@{/workout}" th:object="${workout}">
-    <h2 th:text="*{workoutName}">Workout Name</h2>
-    <div th:each="exerciseCard : *{exerciseCards}">
+    <h2 th:text="${workout.workoutName}">Workout Name</h2>
+    <div th:each="exerciseCard : ${workout.exerciseCards}">
         <h4 th:text="${exerciseCard.name}">Exercise Name</h4>
-        <input tyep="hidden" th:field="${exerciseCard.name}" />
+        <input type="hidden" th:value="${exerciseCard.name}" />
         <div th:each="splitCard, stat : ${exerciseCard.splitCards}">
             <label th:for="${splitCard.id}" th:text="|Set: ${splitCard.weight}x${splitCard.reps}|">Set: x</label>
-            <input type="number" th:field="${splitCard.id}" />
+            <input type="number" th:id="${splitCard.id}"/>
         </div>
     </div>
     <button type="submit">Submit</button>

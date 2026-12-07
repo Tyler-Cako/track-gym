@@ -1,4 +1,4 @@
-package com.tylercako.track531.user.workout
+package com.tylercako.track531.session.web
 
 import com.tylercako.track531.entity.Exercise
 import com.tylercako.track531.entity.Split

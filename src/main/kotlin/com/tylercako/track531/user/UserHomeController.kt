@@ -1,8 +1,9 @@
 package com.tylercako.track531.user
 
+import com.tylercako.track531.common.time.TimeService
 import com.tylercako.track531.entity.User
-import com.tylercako.track531.user.workout.WorkoutPage
-import com.tylercako.track531.user.workout.WorkoutService
+import com.tylercako.track531.session.web.WorkoutSessionView
+import com.tylercako.track531.session.app.WorkoutSessionService
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.ModelAttribute
@@ -12,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 public class UserHomeController(
     val timeService: TimeService,
     val userService: UserService,
-    val workoutService: WorkoutService
+    val workoutService: WorkoutSessionService
 ) {
     @GetMapping("/")
     fun getHome(model: Model): String {
@@ -30,7 +31,7 @@ public class UserHomeController(
     }
 
     @ModelAttribute("workout")
-    fun getWorkout(): WorkoutPage {
+    fun getWorkout(): WorkoutSessionView {
         return workoutService.getUserWorkout();
     }
 }

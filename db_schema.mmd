@@ -1,13 +1,16 @@
 %% Gym tracker schema
 %% Composite keys/uniques not fully expressible in Mermaid:
 %% - split_sets PK (split_id, set_number)
-%% - workout_session_splits PK (workout_id, session_number)
+%% - workout_sessions PK (workout_id, session_number)
+%% - workout_exercise_session_splits PK (workout_exercise_id, session_number)
+%% - workout_exercise_session_splits FK (workout_exercise_id, workout_id) -> workout_exercises(id, workout_id)
+%% - workout_exercise_session_splits FK (workout_id, session_number) -> workout_sessions(workout_id, session_number)
 %% - user_workout_assignments PK (user_id, workout_id), UNIQUE (user_id, rotation_order)
 %% - workout_completions UNIQUE (user_id, workout_id, session_number)
-%% - workout_completions FK (workout_id, session_number) -> workout_session_splits(workout_id, session_number)
+%% - workout_completions FK (workout_id, session_number) -> workout_sessions(workout_id, session_number)
 %% - workout_completion_sets PK (workout_completion_id, workout_exercise_id, set_number)
 %% - user_exercise_one_rep_maxes PK (user_id, exercise_id, measured_on)
-%% - workout_exercises UNIQUE (workout_id, position)
+%% - workout_exercises UNIQUE (workout_id, position), UNIQUE (id, workout_id)
 
 erDiagram
     users {
@@ -59,8 +62,14 @@ erDiagram
         NUMERIC multiplier
     }
 
-    workout_session_splits {
+    workout_sessions {
         INTEGER workout_id PK, FK
+        INTEGER session_number PK
+    }
+
+    workout_exercise_session_splits {
+        INTEGER workout_exercise_id PK, FK
+        INTEGER workout_id FK
         INTEGER session_number PK
         INTEGER split_id FK
     }
@@ -106,14 +115,16 @@ erDiagram
 
     splits ||--o{ split_sets : has
 
-    workouts ||--o{ workout_session_splits : schedules
-    splits ||--o{ workout_session_splits : "used by"
+    workouts ||--o{ workout_sessions : has
+    workout_exercises ||--o{ workout_exercise_session_splits : "split for"
+    workout_sessions ||--o{ workout_exercise_session_splits : "session split"
+    splits ||--o{ workout_exercise_session_splits : "used by"
 
     users ||--o{ user_workout_assignments : follows
     workouts ||--o{ user_workout_assignments : "assigned as"
 
     user_workout_assignments ||--o{ workout_completions : completed
-    workout_session_splits ||--o{ workout_completions : "completed as"
+    workout_sessions ||--o{ workout_completions : "completed as"
     workout_completions ||--o{ workout_completion_sets : has
     workout_exercises ||--o{ workout_completion_sets : "performed as"
 
