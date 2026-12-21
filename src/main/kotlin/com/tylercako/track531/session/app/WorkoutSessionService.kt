@@ -1,5 +1,6 @@
 package com.tylercako.track531.session.app
 
+import com.tylercako.track531.session.repository.WorkoutSessionRepository
 import com.tylercako.track531.session.web.ExerciseCard
 import com.tylercako.track531.session.web.SplitCard
 import com.tylercako.track531.session.web.WorkoutSessionView
@@ -8,8 +9,12 @@ import org.springframework.web.context.annotation.SessionScope
 
 @Service
 @SessionScope
-class WorkoutSessionService() {
+class WorkoutSessionService(
+    val workoutSessionRepository: WorkoutSessionRepository
+) {
     fun getWorkoutView(email: String): WorkoutSessionView {
+        val workoutSession = workoutSessionRepository.getUserWorkoutSession(email);
+        println(workoutSession)
         val workoutSessionView = WorkoutSessionView(
             workoutId = "1",
             workoutName = "Squat Day",

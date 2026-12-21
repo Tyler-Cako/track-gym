@@ -32,6 +32,6 @@ public class UserHomeController(
 
     @ModelAttribute("workout")
     fun getWorkout(): WorkoutSessionView {
-        return workoutService.getUserWorkout();
+        return workoutService.getWorkoutView("tyler@track-gym.com");
     }
 }
